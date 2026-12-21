@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roadmap Belajar Blender — Tracker Interaktif</title>
+  <style>
+    :root {
+      --bg: #121316;
+      --surface: #1a1c21;
+      --surface-2: #22252c;
+      --surface-hover: #292d36;
+      --border: #2e323c;
+      --text: #eef0f4;
+      --text-muted: #98a0b0;
+      --accent: #ea7600;
+      --accent-soft: rgba(234, 118, 0, 0.14);
+      --accent-hover: #ff8a14;
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.14);
+      --info: #3b82f6;
+      --info-soft: rgba(59, 130, 246, 0.14);
+      --danger: #ef4444;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      --radius: 14px;
+      --radius-sm: 10px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f5f6f8;
+      --surface: #ffffff;
+      --surface-2: #f0f2f5;
+      --surface-hover: #e7eaf0;
+      --border: #dfe3ea;
+      --text: #161922;
+      --text-muted: #5d6678;
+      --accent: #d96b00;
+      --accent-soft: rgba(217, 107, 0, 0.1);
+      --accent-hover: #b85b00;
+      --success: #16a34a;
+      --success-soft: rgba(22, 163, 74, 0.1);
+      --info: #2563eb;
+      --info-soft: rgba(37, 99, 235, 0.1);
+      --danger: #dc2626;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 18px 80px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(234, 118, 0, 0.35);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: var(--surface-hover); border-color: var(--text-muted); }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-danger:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* Progress Banner */
+    .progress-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .progress-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .progress-stats {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    .progress-stats span.pct {
+      color: var(--accent);
+      font-size: 1.35rem;
+      margin-right: 6px;
+    }
+    .bar {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .bar-fill.done {
+      background: var(--success);
+    }
+    .progress-tip {
+      margin: 12px 0 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+      overflow-x: auto;
+      padding-bottom: 1px;
+    }
+    .tab {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .tab:hover { color: var(--text); }
+    .tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Filters */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .filter-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip:hover { color: var(--text); border-color: var(--text-muted); }
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .search-input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      min-width: 210px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+
+    /* Phase Card */
+    .phase-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      overflow: hidden;
+      transition: border-color 0.15s;
+    }
+    .phase-card.complete {
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+    .phase-header {
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s;
+    }
+    .phase-header:hover { background: var(--surface-2); }
+    .phase-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .phase-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .phase-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+    }
+    .phase-badge.doing {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .phase-badge.done {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+    .phase-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .phase-goal {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+    .phase-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .phase-count {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .chevron {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      transition: transform 0.2s;
+    }
+    .phase-card.collapsed .chevron {
+      transform: rotate(-90deg);
+    }
+    .phase-card.collapsed .phase-body {
+      display: none;
+    }
+    .mini-bar {
+      height: 3px;
+      background: var(--surface-2);
+      width: 100%;
+    }
+    .mini-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+    .phase-card.complete .mini-bar-fill {
+      background: var(--success);
+    }
+    .phase-body {
+      padding: 6px 14px 14px;
+      border-top: 1px solid var(--border);
+    }
+    .phase-ref {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: var(--surface-2);
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin: 10px 4px 10px;
+    }
+
+    /* Checklist Item */
+    .item-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+    .item:hover { background: var(--surface-2); }
+    .item.checked .item-text {
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+    .checkbox {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--text-muted);
+      background: transparent;
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: grid;
+      place-items: center;
+      transition: all 0.15s;
+    }
+    .item:hover .checkbox { border-color: var(--accent); }
+    .item.checked .checkbox {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+    .checkbox svg {
+      width: 14px;
+      height: 14px;
+      opacity: 0;
+      transform: scale(0.7);
+      transition: all 0.12s;
+    }
+    .item.checked .checkbox svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .item-text {
+      font-size: 0.93rem;
+      flex: 1;
+    }
+    .item-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--info-soft);
+      color: var(--info);
+      margin-left: 6px;
+      white-space: nowrap;
+    }
+    .item-tag.project {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Tables / Cards for extra tabs */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:last-child td { border-bottom: none; }
+    kbd {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-bottom-width: 2px;
+      border-radius: 5px;
+      padding: 2px 6px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.82rem;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .res-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .res-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .res-item strong { font-size: 0.95rem; }
+    .res-item p { margin: 0; font-size: 0.84rem; color: var(--text-muted); }
+
+    /* Log input */
+    .log-row input, .log-row textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 7px 9px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      resize: vertical;
+    }
+    .log-row input:focus, .log-row textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--success);
+      padding: 10px 14px;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      font-size: 0.85rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 999;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 18px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    @media (max-width: 640px) {
+      .brand h1 { font-size: 1.2rem; }
+      .search-input { width: 100%; }
+      .phase-header { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">🧊</div>
+        <div>
+          <h1>Roadmap Belajar Blender</h1>
+          <p>Dari 0 total → bisa bikin proyek 3D sendiri · Progress otomatis tersimpan di browser ini</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn" id="btnTheme" title="Ganti tema Gelap/Terang">☀️ Tema</button>
+        <button class="btn" id="btnExport" title="Simpan backup progress ke file JSON">💾 Backup</button>
+        <button class="btn" id="btnImport" title="Muat backup progress dari file JSON">📂 Muat</button>
+        <input type="file" id="fileImport" accept=".json" style="display:none" />
+        <button class="btn btn-danger" id="btnReset" title="Reset semua ceklis">↺ Reset</button>
+      </div>
+    </header>
+
+    <section class="progress-card">
+      <div class="progress-top">
+        <div class="progress-title">Progress Keseluruhan (Fase 0 – 6 Inti)</div>
+        <div class="progress-stats"><span class="pct" id="overallPct">0%</span> <span id="overallCount">0 / 0 selesai</span></div>
+      </div>
+      <div class="bar"><div class="bar-fill" id="overallBar"></div></div>
+      <p class="progress-tip">💡 <strong>Tenang:</strong> Kamu tidak butuh skill gambar untuk mulai 3D modeling. Klik kotak di bawah untuk menandai progress — setiap perubahan langsung tersimpan otomatis.</p>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="checklist">✅ Checklist Roadmap</button>
+      <button class="tab" data-tab="shortcuts">⌨️ Shortcut Wajib</button>
+      <button class="tab" data-tab="resources">📚 Referensi Gratis</button>
+      <button class="tab" data-tab="log">📝 Log Mingguan</button>
+    </nav>
+
+    <!-- TAB 1: CHECKLIST -->
+    <section class="panel active" id="panel-checklist">
+      <div class="toolbar">
+        <div class="filter-group">
+          <button class="chip active" data-filter="all">Semua</button>
+          <button class="chip" data-filter="todo">Belum selesai</button>
+          <button class="chip" data-filter="done">Selesai</button>
+          <button class="chip" id="btnToggleAll">Tutup Semua</button>
+        </div>
+        <input class="search-input" id="searchBox" type="search" placeholder="Cari topik (misal: donut, UV, light)..." />
+      </div>
+      <div id="phasesContainer"></div>
+    </section>
+
+    <!-- TAB 2: SHORTCUTS -->
+    <section class="panel" id="panel-shortcuts">
+      <div class="card">
+        <h2>Shortcut Wajib Pemula</h2>
+        <p style="font-size:0.86rem;color:var(--text-muted);margin-top:0;">
+          Tips laptop tanpa numpad: aktifkan <strong>Edit → Preferences → Input → Emulate Numpad</strong>.
+        </p>
+        <table>
+          <thead>
+            <tr><th style="width:210px;">Shortcut</th><th>Fungsi</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><kbd>Middle Mouse Drag</kbd></td><td>Putar kamera (Orbit)</td></tr>
+            <tr><td><kbd>Shift</kbd> + <kbd>Middle Mouse</kbd></td><td>Geser kamera (Pan)</td></tr>
+            <tr><td><kbd>Scroll Wheel</kbd></td><td>Zoom in / out</td></tr>
+            <tr><td><kbd>Numpad 1</kbd> / <kbd>3</kbd> / <kbd>7</kbd></td><td>Lihat dari Depan / Samping / Atas</td></tr>
+            <tr><td><kbd>Numpad .</kbd></td><td>Fokus kamera ke objek yang dipilih</td></tr>
+            <tr><td><kbd>G</kbd> (+ <kbd>X</kbd>/<kbd>Y</kbd>/<kbd>Z</kbd>)</td><td>Geser objek (Grab/Move)</td></tr>
+            <tr><td><kbd>R</kbd></td><td>Putar objek (Rotate)</td></tr>
+            <tr><td><kbd>S</kbd></td><td>Ubah ukuran objek (Scale)</td></tr>
+            <tr><td><kbd>Shift</kbd> + <kbd>A</kbd></td><td>Tambah objek baru</td></tr>
+            <tr><td><kbd>X</kbd> / <kbd>Delete</kbd></td><td>Hapus objek / vertex / face</td></tr>
+            <tr><td><kbd>Tab</kbd></td><td>Pindah <strong>Object Mode</strong> ↔ <strong>Edit Mode</strong></td></tr>
+            <tr><td><kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd></td><td>(Edit Mode) Pilih Vertex / Edge / Face</td></tr>
+            <tr><td><kbd>E</kbd></td><td>(Edit Mode) Extrude — tarik keluar bentuk baru</td></tr>
+            <tr><td><kbd>I</kbd></td><td>(Edit Mode) Inset — bikin kotak di dalam face</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>B</kbd></td><td>(Edit Mode) Bevel — haluskan sudut tajam</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>R</kbd></td><td>(Edit Mode) Loop Cut — tambah potongan garis</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>A</kbd></td><td>Apply Scale/Rotation (wajib sebelum Bevel/Modifier)</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd></td><td>Undo</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>S</kbd></td><td>Save file (biasakan tiap 5 menit!)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: RESOURCES -->
+    <section class="panel" id="panel-resources">
+      <div class="card">
+        <h2>Referensi Belajar 100% Gratis</h2>
+        <div class="res-grid">
+          <div class="res-item">
+            <strong>Grant Abbitt (Pemula Total)</strong>
+            <p>Penjelasan paling pelan, sabar, dan mengajarkan logika di balik tombol Blender.</p>
+            <a href="https://www.gabbitt.co.uk/" target="_blank" rel="noopener">Buka gabbitt.co.uk →</a>
+          </div>
+          <div class="res-item">
+            <strong>Blender Guru — Donut v5 Playlist</strong>
+            <p>Proyek legendaris yang sudah update ke Blender 5.0 (modeling sampai render).</p>
+            <a href="https://www.youtube.com/playlist?list=PLjEaoINr3zgEPv5y--4MKpciLaoQYZB1Z" target="_blank" rel="noopener">Buka Playlist YouTube →</a>
+          </div>
+          <div class="res-item">
+            <strong>Blender Guru — Donut v5 (1 Video)</strong>
+            <p>Versi gabungan satu video penuh + link aset &amp; cheat sheet.</p>
+            <a href="https://www.blenderguru.com/posts/blender-donut-v5-tutorial" target="_blank" rel="noopener">Buka Post Resmi →</a>
+          </div>
+          <div class="res-item">
+            <strong>Blender Official Fundamentals</strong>
+            <p>Dokumentasi dan tutorial dasar resmi langsung dari pembuat Blender.</p>
+            <a href="https://www.blender.org/" target="_blank" rel="noopener">Buka blender.org →</a>
+          </div>
+          <div class="res-item">
+            <strong>Poly Haven (HDRI &amp; Tekstur CC0)</strong>
+            <p>Download pencahayaan HDRI, tekstur PBR, dan model gratis tanpa ribet lisensi.</p>
+            <a href="https://polyhaven.com/" target="_blank" rel="noopener">Buka polyhaven.com →</a>
+          </div>
+          <div class="res-item">
+            <strong>Aturan Anti-Tutorial Hell (50/50)</strong>
+            <p>Setelah Fase 1: 50% ikut tutorial, 50% ubah sendiri atau buat benda dari foto asli (Pinterest / Google Images).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: LOG MINGGUAN -->
+    <section class="panel" id="panel-log">
+      <div class="card">
+        <h2>Log Belajar Mingguan</h2>
+        <p style="font-size:0.86rem;color:var(--text-muted);margin-top:0;">
+          Catat singkat progresmu tiap minggu. Semua tulisan otomatis tersimpan di browser ini.
+        </p>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:70px;">Minggu</th>
+                <th style="width:130px;">Tanggal</th>
+                <th style="width:240px;">Fokus Belajar</th>
+                <th>Hasil / Catatan Kendala</th>
+              </tr>
+            </thead>
+            <tbody id="logBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast">Tersimpan!</div>
+
+  <script>
+    const STORAGE_KEY = "blender_roadmap_tracker_v1";
+
+    const PHASES = [
+      {
+        id: "p0",
+        label: "Fase 0 · Hari 1–3",
+        title: "Persiapan & Setup",
+        goal: "Blender terpasang, mouse siap, dan folder kerja rapi.",
+        ref: "Download resmi di blender.org",
+        core: true,
+        items: [
+          { id: "p0_1", text: "Install Blender versi terbaru dari situs resmi blender.org" },
+          { id: "p0_2", text: "Siapkan mouse eksternal (dengan scroll wheel yang bisa diklik)" },
+          { id: "p0_3", text: "Jika pakai laptop tanpa Numpad, aktifkan Emulate Numpad di Preferences" },
+          { id: "p0_4", text: "Buat folder kerja rapi: 01_latihan, 02_donut, 03_referensi, 04_render, 05_project_akhir" },
+          { id: "p0_5", text: "Simpan file latihan pertama dan biasakan tekan Ctrl + S setiap 5 menit" }
+        ]
+      },
+      {
+        id: "p1",
+        label: "Fase 1 · Minggu 1–2",
+        title: "Interface, Navigasi & Low-Poly Dasar",
+        goal: "Tidak lagi takut dengan UI Blender, lancar navigasi 3D, paham Object Mode vs Edit Mode.",
+        ref: "Grant Abbitt (Complete Beginner's Guide) & Blender Fundamentals",
+        core: true,
+        items: [
+          { id: "p1_1", text: "Paham 4 area utama UI: 3D Viewport, Outliner, Properties Panel, Timeline" },
+          { id: "p1_2", text: "Lancar navigasi: Orbit, Pan, Zoom, dan pindah pandangan Depan/Samping/Atas" },
+          { id: "p1_3", text: "Bisa membuat, memilih, menghapus, menggeser (G), memutar (R), dan mengubah ukuran (S)" },
+          { id: "p1_4", text: "Paham cara mengunci pergerakan di sumbu X, Y, dan Z" },
+          { id: "p1_5", text: "Paham beda Object Mode (seluruh benda) vs Edit Mode (titik/garis/sisi)" },
+          { id: "p1_6", text: "Paham konsep Vertex (titik), Edge (garis), dan Face (permukaan)" },
+          { id: "p1_7", text: "Bisa pakai 4 tool wajib: Extrude (E), Inset (I), Bevel (Ctrl+B), Loop Cut (Ctrl+R)" },
+          { id: "p1_8", text: "Paham kenapa harus Apply Scale (Ctrl+A → Scale) sebelum Bevel/Modifier" },
+          { id: "p1_9", text: "Mini Project 1: Bikin meja + kursi sederhana (low-poly) dari kubus", tag: "project" },
+          { id: "p1_10", text: "Mini Project 2: Bikin 1 benda sederhana dari foto referensi di rumahmu", tag: "project" }
+        ]
+      },
+      {
+        id: "p2",
+        label: "Fase 2 · Minggu 3–4",
+        title: "Pipeline Lengkap Pertama — Project Donut",
+        goal: "Merasakan seluruh alur kerja 3D dari modeling sampai gambar render jadi.",
+        ref: "Blender Guru — Donut Tutorial v5 (YouTube Playlist)",
+        core: true,
+        items: [
+          { id: "p2_1", text: "Selesaikan modeling dasar (bentuk donat & cangkir/piring)" },
+          { id: "p2_2", text: "Kenal modifier dasar: Subdivision Surface dan Solidify" },
+          { id: "p2_3", text: "Coba Sculpt Mode sederhana (membuat icing yang meleleh)" },
+          { id: "p2_4", text: "Kenal Shading / Material dasar (warna, roughness/kilap)" },
+          { id: "p2_5", text: "Coba Texture Paint atau procedural noise untuk tekstur roti" },
+          { id: "p2_6", text: "Kenal Geometry Nodes pemula (menabur sprinkles otomatis)" },
+          { id: "p2_7", text: "Atur Lighting, posisi Kamera, dan Depth of Field" },
+          { id: "p2_8", text: "Render gambar akhir (PNG/JPG) dan simpan ke folder 04_render", tag: "project" },
+          { id: "p2_9", text: "Tantangan Anti-Nyontek: ubah minimal 3 hal (warna icing, topping, sudut kamera, atau cahaya)", tag: "project" }
+        ]
+      },
+      {
+        id: "p3",
+        label: "Fase 3 · Minggu 5–6",
+        title: "Modeling Mandiri, Modifier & Topologi Dasar",
+        goal: "Bikin model lebih rapi, simetris, dan tidak bergantung penuh pada tutorial.",
+        ref: "Grant Abbitt (Hard-Surface) & OnMars3D (Dasar Topologi)",
+        core: true,
+        items: [
+          { id: "p3_1", text: "Bisa pakai modifier Mirror (objek simetris kiri-kanan)" },
+          { id: "p3_2", text: "Bisa pakai modifier Array (duplikat berbaris, misal tangga/pagar)" },
+          { id: "p3_3", text: "Bisa pakai modifier Solidify (memberi ketebalan)" },
+          { id: "p3_4", text: "Bisa pakai modifier Bevel (menghaluskan sudut secara non-destruktif)" },
+          { id: "p3_5", text: "Bisa pakai modifier Boolean (melubangi/menggabungkan 2 objek)" },
+          { id: "p3_6", text: "Paham beda Shade Flat vs Shade Smooth (dan cara atasi shading penyok)" },
+          { id: "p3_7", text: "Paham aturan dasar topologi: utamakan Quad (4 sisi) di permukaan melengkung" },
+          { id: "p3_8", text: "Model mandiri 1: Benda kotak/bersudut (misal koper, lemari, atau peti kayu)", tag: "project" },
+          { id: "p3_9", text: "Model mandiri 2: Benda silinder/bulat (misal botol, lampu meja, atau kaleng)", tag: "project" },
+          { id: "p3_10", text: "Model mandiri 3: Benda gabungan (misal kursi kerja, monitor, atau cangkir + sendok)", tag: "project" }
+        ]
+      },
+      {
+        id: "p4",
+        label: "Fase 4 · Minggu 7–8",
+        title: "UV Unwrapping, Material & Texturing",
+        goal: "Memberi tampilan material realistis (kayu, besi, kaca, plastik) tanpa tekstur melar.",
+        ref: "CG Boost (UV Unwrapping di Blender) & tekstur gratis Poly Haven",
+        core: true,
+        items: [
+          { id: "p4_1", text: "Paham konsep UV Unwrapping (membongkar kardus 3D jadi lembaran 2D)" },
+          { id: "p4_2", text: "Bisa tandai Mark Seam & Unwrap rapi (dicek pakai Checker texture)" },
+          { id: "p4_3", text: "Paham parameter Principled BSDF: Base Color, Metallic, Roughness, Transmission" },
+          { id: "p4_4", text: "Paham fungsi map PBR: Color/Albedo, Roughness, dan Normal/Bump" },
+          { id: "p4_5", text: "Download & pasang minimal 1 tekstur gratis dari Poly Haven ke model sendiri" },
+          { id: "p4_6", text: "Bikin minimal 1 procedural material sederhana (Noise Texture + Color Ramp)" },
+          { id: "p4_7", text: "Mini Project: Beri material lengkap pada 1 model dari Fase 3", tag: "project" }
+        ]
+      },
+      {
+        id: "p5",
+        label: "Fase 5 · Minggu 9–10",
+        title: "Lighting, Kamera, Komposisi & Rendering",
+        goal: "Membuat model sederhana terlihat sinematik dan punya mood seperti foto asli.",
+        ref: "HDRI gratis di Poly Haven & Blender Cycles/Eevee Docs",
+        core: true,
+        items: [
+          { id: "p5_1", text: "Paham 4 jenis lampu dasar: Point, Spot, Area, Sun" },
+          { id: "p5_2", text: "Praktik Three-Point Lighting (Key Light, Fill Light, Rim Light)" },
+          { id: "p5_3", text: "Bisa pakai HDRI dari Poly Haven untuk pencahayaan lingkungan natural" },
+          { id: "p5_4", text: "Paham beda mesin render Eevee (cepat) vs Cycles (cahaya realistis)" },
+          { id: "p5_5", text: "Paham Focal Length kamera (35mm ruangan vs 50–85mm produk/close-up)" },
+          { id: "p5_6", text: "Aktifkan & praktik Composition Guides (Rule of Thirds)" },
+          { id: "p5_7", text: "Paham optimasi Cycles dasar: Samples, Denoising, dan resolusi" },
+          { id: "p5_8", text: "Coba dasar Compositor (kontras / glare halus)" },
+          { id: "p5_9", text: "Mini Project: Render 1 objek dengan 2 mood berbeda (misal siang vs malam hangat)", tag: "project" }
+        ]
+      },
+      {
+        id: "p6",
+        label: "Fase 6 · Minggu 11–12",
+        title: "Proyek Akhir Mandiri — \"Lulus Pemula\"",
+        goal: "Membuat 1 scene original sendiri dari 0 tanpa mengikuti 1 tutorial penuh.",
+        ref: "Ide aman: sudut kamar isometric / kafe mini / render produk / pulau low-poly",
+        core: true,
+        items: [
+          { id: "p6_1", text: "Kumpulkan 5–10 foto referensi dalam 1 folder atau board" },
+          { id: "p6_2", text: "Buat blockout (bentuk kasar untuk menata tata letak & ukuran)" },
+          { id: "p6_3", text: "Modeling detail semua objek utama" },
+          { id: "p6_4", text: "Cek ulang scale, smoothing, dan kerapian objek" },
+          { id: "p6_5", text: "UV unwrap (jika perlu) & buat semua material/shader" },
+          { id: "p6_6", text: "Setup kamera & komposisi akhir" },
+          { id: "p6_7", text: "Setup lighting & HDRI sesuai mood" },
+          { id: "p6_8", text: "Render final resolusi minimal 1920×1080", tag: "project" },
+          { id: "p6_9", text: "Evaluasi: tulis 3 hal yang disukai & 3 hal untuk diperbaiki nanti" }
+        ]
+      },
+      {
+        id: "p7",
+        label: "Fase 7 · Opsional",
+        title: "Pilih Jalur Spesialisasi",
+        goal: "Setelah lulus Fase 6, pilih 1–2 jalur saja yang paling bikin semangat.",
+        ref: "Tidak dihitung ke persentase inti (Fase 0–6)",
+        core: false,
+        items: [
+          { id: "p7_1", text: "Hard-Surface / Product Visualization (botol, gadget, kendaraan, arsitektur)" },
+          { id: "p7_2", text: "Environment & Stylized Art (pemandangan, kota, ruangan isometric)" },
+          { id: "p7_3", text: "Character & Sculpting (karakter, mascot, retopology)" },
+          { id: "p7_4", text: "Animation & Rigging (keyframe, Graph Editor, IK)" },
+          { id: "p7_5", text: "Motion Graphics & Geometry Nodes (prosedural, loop animasi)" },
+          { id: "p7_6", text: "Game Asset Pipeline (low-poly, texture baking, Unreal/Unity/Godot)" }
+        ]
+      }
+    ];
+
+    const DEFAULT_STATE = {
+      checked: {},
+      collapsed: {},
+      theme: "dark",
+      logs: Array.from({ length: 12 }, (_, i) => ({
+        week: i + 1,
+        date: "",
+        focus: "",
+        notes: ""
+      }))
+    };
+
+    let state = loadState();
+    let currentFilter = "all";
+    let searchQuery = "";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          checked: parsed.checked || {},
+          collapsed: parsed.collapsed || {},
+          theme: parsed.theme || "dark",
+          logs: Array.isArray(parsed.logs) && parsed.logs.length === 12
+            ? parsed.logs
+            : structuredClone(DEFAULT_STATE.logs)
+        };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState(msg = "Tersimpan otomatis") {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        showToast(msg);
+      } catch {
+        showToast("Gagal menyimpan ke localStorage");
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1400);
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("btnTheme").textContent = state.theme === "dark" ? "☀️ Tema" : "🌙 Tema";
+    }
+
+    function updateOverallProgress() {
+      let total = 0;
+      let done = 0;
+      PHASES.forEach(p => {
+        if (!p.core) return;
+        p.items.forEach(it => {
+          total++;
+          if (state.checked[it.id]) done++;
+        });
+      });
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("overallPct").textContent = pct + "%";
+      document.getElementById("overallCount").textContent = `${done} / ${total} selesai`;
+      const bar = document.getElementById("overallBar");
+      bar.style.width = pct + "%";
+      bar.classList.toggle("done", pct === 100);
+    }
+
+    function renderPhases() {
+      const container = document.getElementById("phasesContainer");
+      container.innerHTML = "";
+      const q = searchQuery.trim().toLowerCase();
+      let visiblePhases = 0;
+
+      PHASES.forEach(phase => {
+        const total = phase.items.length;
+        const doneCount = phase.items.filter(it => state.checked[it.id]).length;
+        const pct = total ? Math.round((doneCount / total) * 100) : 0;
+
+        const filteredItems = phase.items.filter(it => {
+          const isDone = !!state.checked[it.id];
+          if (currentFilter === "todo" && isDone) return false;
+          if (currentFilter === "done" && !isDone) return false;
+          if (q) {
+            const hay = (phase.title + " " + phase.goal + " " + it.text).toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (filteredItems.length === 0) return;
+        visiblePhases++;
+
+        const card = document.createElement("div");
+        const isComplete = doneCount === total;
+        const isCollapsed = !!state.collapsed[phase.id] && !q;
+        card.className = "phase-card" + (isComplete ? " complete" : "") + (isCollapsed ? " collapsed" : "");
+
+        let badgeClass = "phase-badge";
+        let badgeText = "Belum mulai";
+        if (doneCount === total) {
+          badgeClass += " done";
+          badgeText = "Selesai";
+        } else if (doneCount > 0) {
+          badgeClass += " doing";
+          badgeText = "Berjalan";
+        }
+
+        const header = document.createElement("div");
+        header.className = "phase-header";
+        header.innerHTML = `
+          <div class="phase-left">
+            <div class="phase-meta">
+              <span class="phase-badge">${phase.label}</span>
+              <span class="${badgeClass}">${badgeText}</span>
+            </div>
+            <h3 class="phase-title">${phase.title}</h3>
+            <p class="phase-goal">${phase.goal}</p>
+          </div>
+          <div class="phase-right">
+            <span class="phase-count">${doneCount}/${total} (${pct}%)</span>
+            <span class="chevron">▼</span>
+          </div>
+        `;
+        header.addEventListener("click", () => {
+          state.collapsed[phase.id] = !state.collapsed[phase.id];
+          saveState("Tersimpan");
+          renderPhases();
+        });
+
+        const miniBar = document.createElement("div");
+        miniBar.className = "mini-bar";
+        miniBar.innerHTML = `<div class="mini-bar-fill" style="width:${pct}%"></div>`;
+
+        const body = document.createElement("div");
+        body.className = "phase-body";
+
+        if (phase.ref) {
+          const refEl = document.createElement("div");
+          refEl.className = "phase-ref";
+          refEl.innerHTML = `<strong>Referensi:</strong> ${phase.ref}`;
+          body.appendChild(refEl);
+        }
+
+        const ul = document.createElement("ul");
+        ul.className = "item-list";
+
+        filteredItems.forEach(it => {
+          const isChecked = !!state.checked[it.id];
+          const li = document.createElement("li");
+          li.className = "item" + (isChecked ? " checked" : "");
+          li.setAttribute("role", "checkbox");
+          li.setAttribute("aria-checked", String(isChecked));
+          li.tabIndex = 0;
+
+          const tagHtml = it.tag === "project"
+            ? `<span class="item-tag project">Project</span>`
+            : "";
+
+          li.innerHTML = `
+            <span class="checkbox" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+            <span class="item-text">${it.text}${tagHtml}</span>
+          `;
+
+          const toggle = () => {
+            if (state.checked[it.id]) {
+              delete state.checked[it.id];
+            } else {
+              state.checked[it.id] = true;
+            }
+            saveState();
+            updateOverallProgress();
+            renderPhases();
+          };
+
+          li.addEventListener("click", toggle);
+          li.addEventListener("keydown", (e) => {
+            if (e.key === " " || e.key === "Enter") {
+              e.preventDefault();
+              toggle();
+            }
+          });
+
+          ul.appendChild(li);
+        });
+
+        body.appendChild(ul);
+        card.appendChild(header);
+        card.appendChild(miniBar);
+        card.appendChild(body);
+        container.appendChild(card);
+      });
+
+      if (visiblePhases === 0) {
+        container.innerHTML = `<div class="empty-state">Tidak ada item yang cocok dengan filter / pencarian saat ini.</div>`;
+      }
+    }
+
+    function renderLogs() {
+      const tbody = document.getElementById("logBody");
+      tbody.innerHTML = "";
+      state.logs.forEach((row, idx) => {
+        const tr = document.createElement("tr");
+        tr.className = "log-row";
+        tr.innerHTML = `
+          <td><strong>#${row.week}</strong></td>
+          <td><input type="text" placeholder="dd/mm/yy" value="${escapeHtml(row.date)}" data-idx="${idx}" data-field="date" /></td>
+          <td><input type="text" placeholder="Misal: Fase 1 — Extrude" value="${escapeHtml(row.focus)}" data-idx="${idx}" data-field="focus" /></td>
+          <td><textarea rows="1" placeholder="Apa yang berhasil dibuat / kendala..." data-idx="${idx}" data-field="notes">${escapeHtml(row.notes)}</textarea></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll("input, textarea").forEach(el => {
+        el.addEventListener("input", () => {
+          const i = Number(el.dataset.idx);
+          const f = el.dataset.field;
+          state.logs[i][f] = el.value;
+          saveState("Log tersimpan");
+        });
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Tabs
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById("panel-" + tab.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Filters
+    document.querySelectorAll(".chip[data-filter]").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".chip[data-filter]").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        currentFilter = chip.dataset.filter;
+        renderPhases();
+      });
+    });
+
+    // Collapse / Expand all
+    const btnToggleAll = document.getElementById("btnToggleAll");
+    btnToggleAll.addEventListener("click", () => {
+      const anyOpen = PHASES.some(p => !state.collapsed[p.id]);
+      PHASES.forEach(p => { state.collapsed[p.id] = anyOpen; });
+      btnToggleAll.textContent = anyOpen ? "Buka Semua" : "Tutup Semua";
+      saveState("Tersimpan");
+      renderPhases();
+    });
+
+    // Search
+    document.getElementById("searchBox").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderPhases();
+    });
+
+    // Theme
+    document.getElementById("btnTheme").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveState("Tema diubah");
+    });
+
+    // Export
+    document.getElementById("btnExport").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "progress-blender-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup JSON diunduh");
+    });
+
+    // Import
+    document.getElementById("btnImport").addEventListener("click", () => {
+      document.getElementById("fileImport").click();
+    });
+    document.getElementById("fileImport").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          state = {
+            checked: parsed.checked || {},
+            collapsed: parsed.collapsed || {},
+            theme: parsed.theme || state.theme,
+            logs: Array.isArray(parsed.logs) && parsed.logs.length === 12
+              ? parsed.logs
+              : structuredClone(DEFAULT_STATE.logs)
+          };
+          applyTheme();
+          updateOverallProgress();
+          renderPhases();
+          renderLogs();
+          saveState("Backup berhasil dimuat!");
+        } catch {
+          showToast("File JSON tidak valid");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    // Reset
+    document.getElementById("btnReset").addEventListener("click", () => {
+      if (!confirm("Yakin ingin mereset semua ceklis dan log mingguan?")) return;
+      const keepTheme = state.theme;
+      state = structuredClone(DEFAULT_STATE);
+      state.theme = keepTheme;
+      saveState("Progress direset");
+      updateOverallProgress();
+      renderPhases();
+      renderLogs();
+    });
+
+    // Init
+    applyTheme();
+    updateOverallProgress();
+    renderPhases();
+    renderLogs();
+  </script>
+</body>
+</html>
